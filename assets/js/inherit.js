@@ -15,7 +15,7 @@ class Vehicle {
     };
 
     getFullInfo() {
-        console.log(`brand: ${this._brand}, model ${this._model}, age in years: ${this.getAge}`);
+        console.log(`brand: ${this._brand}, model: ${this._model}, age in years: ${this.getAge}`);
     };
 };
 
@@ -36,7 +36,7 @@ class PassengerTransport extends Vehicle {
     };
 
     getFullInfo() {
-        console.log(`brand: ${this._brand}, model ${this._model}, age in years: ${this.getAge}, maximum amount of passengers: ${this._passengerLimit}`);
+        console.log(`brand: ${this._brand}, model: ${this._model}, age in years: ${this.getAge}, maximum amount of passengers: ${this._passengerLimit}`);
     };
 };
 
@@ -55,13 +55,25 @@ class FreightTransport extends Vehicle{
     };
 
     getFullInfo() {
-        console.log(`brand: ${this._brand}, model ${this._model}, age in years: ${this.getAge}, maximum load capacity: ${this._capacity}`);
+        console.log(`brand: ${this._brand}, model: ${this._model}, age in years: ${this.getAge}, maximum load capacity: ${this._capacity}`);
     };
 };
 
 const car = new Vehicle(4.2, 1.8, 1.6,'KIA', 'Soul', '10.13.2010');
 
-const bus = new PassengerTransport(7.4, 2, 3,'Mercedes', 'Sprinter', '05.18.2006', 26, 24);
+const bus = new PassengerTransport(7.4, 2, 3,'Mercedes', 'Sprinter', '05.18.2006', 26, 25);
 
 const truck = new FreightTransport(6.7, 2.5, 2.5,'ZiL', '131', '04.01.1980', 5);
 
+console.log(car.getAge);
+console.log(bus.getAge);
+console.log(truck.getAge);
+
+car.getFullInfo();
+bus.getFullInfo();
+truck.getFullInfo();
+
+bus.addPassenger();
+//console.log(bus.addPassenger());
+
+console.log(truck.checkLoadingPossibility(6));
