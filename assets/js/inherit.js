@@ -19,8 +19,6 @@ class Vehicle {
     };
 };
 
-const car = new Vehicle(5, 3, 2,'111', '222', '04.01.1988');
-
 class PassengerTransport extends Vehicle {
     constructor(length, width, height, brand, model, manufactureDate, passengerLimit, passengerCount) {
         super(length, width, height, brand, model, manufactureDate);
@@ -42,10 +40,28 @@ class PassengerTransport extends Vehicle {
     };
 };
 
-const bus = new PassengerTransport (10, 3, 3,'777', '555', '04.01.2000', 40, 39);
+class FreightTransport extends Vehicle{
+    constructor(length, width, height, brand, model, manufactureDate, capacity) {
+        super(length, width, height, brand, model, manufactureDate);
+        this._capacity = capacity;
+    };
 
-// bus.addPassenger();
+    checkLoadingPossibility(weight) {
+        if(weight <= this._capacity) {
+            return true;
+        } else {
+            return false;
+        };
+    };
 
-// console.log(bus.addPassenger());
+    getFullInfo() {
+        console.log(`brand: ${this._brand}, model ${this._model}, age in years: ${this.getAge}, maximum load capacity: ${this._capacity}`);
+    };
+};
 
-// bus.getFullInfo();
+const car = new Vehicle(4.2, 1.8, 1.6,'KIA', 'Soul', '10.13.2010');
+
+const bus = new PassengerTransport(7.4, 2, 3,'Mercedes', 'Sprinter', '05.18.2006', 26, 24);
+
+const truck = new FreightTransport(6.7, 2.5, 2.5,'ZiL', '131', '04.01.1980', 5);
+
