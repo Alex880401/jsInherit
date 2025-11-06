@@ -10,7 +10,7 @@ class Vehicle {
         this._manufactureDate = new Date(manufactureDate);
     };
 
-    get getAge() {
+    get age() {
         return new Date().getFullYear() - this._manufactureDate.getFullYear()
     };
 
@@ -61,9 +61,9 @@ const bus = new PassengerTransport(7.4, 2, 3,'Mercedes', 'Sprinter', '05.18.2006
 
 const truck = new FreightTransport(6.7, 2.5, 2.5,'ZiL', '131', '04.01.1980', 5);
 
-console.log(car.getAge);
-console.log(bus.getAge);
-console.log(truck.getAge);
+console.log(car.age);
+console.log(bus.age);
+console.log(truck.age);
 
 car.getFullInfo();
 bus.getFullInfo();
