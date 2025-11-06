@@ -47,11 +47,7 @@ class FreightTransport extends Vehicle{
     };
 
     checkLoadingPossibility(weight) {
-        if(weight <= this._capacity) {
-            return true;
-        } else {
-            return false;
-        };
+        return weight <= this._capacity;
     };
 
     getFullInfo() {
